@@ -1,0 +1,20 @@
+name: Door I - The Mailroom
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send letter to Sae (0gm-2.0)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: python3 chat.py
+      - name: Commit chat log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/log.jsonl
+          git diff --cached --quiet || git commit -m "Door I: keep the chat log"
+          git push
