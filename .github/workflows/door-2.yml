@@ -1,0 +1,20 @@
+name: Door II - Sae chat
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Talk to Sae (0gm-2.0, five-turn conversation)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: python3 chat.py
+      - name: Commit the conversation log
+        run: |
+          git config user.name "jejerajendra17-design"
+          git config user.email "jejekeje17@gmail.com"
+          git add data/log.jsonl
+          git commit -m "Door II: log Sae conversation (25 Dec)"
+          git push
