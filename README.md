@@ -34,3 +34,13 @@ ZG_API_KEY=... python3 chat.py
 The reply is printed and both messages are appended to `data/log.jsonl`.
 
 Built for [Advent of 0G](https://advent.0g.ai) - #Adventof0G @0G_labs
+
+
+## Door II: The Toy Factory (25 Dec)
+
+Sae is now a real chat tool. `chat.py` carries Sae's system prompt (remember the *why*: quote back the builder's reasoning, decisions, and reverted attempts), keeps the full conversation history across turns, and appends every message to `data/log.jsonl`.
+
+- `python3 chat.py` runs the Door II conversation: five builder messages that ask Sae to recall the Door I wish, record a real decision (JSONL over a database, and why), note a reverted attempt (one big JSON array), quote that reasoning back from memory, and suggest the next door-sized step.
+- `python3 chat.py --interactive` opens a live chat; type `/why` to ask Sae to recall every decision and its reasoning, `/quit` to leave.
+
+Same call as Door I: model `0gm-2.0`, endpoint `https://router-api.0g.ai/v1/chat/completions`, header `X-0G-Source-Id: advent-of-0g`, key from the `ZG_API_KEY` environment variable only.
