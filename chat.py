@@ -63,7 +63,7 @@ def ask(history):
     payload = {
         "model": "0gm-2.0",
         "messages": [{"role": "system", "content": SYSTEM_PROMPT}] + history,
-        "max_tokens": 350,
+        "max_tokens": 1000,
     }
     req = urllib.request.Request(
         "https://router-api.0g.ai/v1/chat/completions",
