@@ -1,0 +1,20 @@
+name: Door III - Sae save
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save Sae's book to memory (0gm-2.0, one call over 65,536 tokens)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: python3 save.py
+      - name: Commit the save record
+        run: |
+          git config user.name "jejerajendra17-design"
+          git config user.email "jejekeje17@gmail.com"
+          git add data/saves.jsonl
+          git commit -m "Door III: log Sae memory save (26 Dec)"
+          git push
