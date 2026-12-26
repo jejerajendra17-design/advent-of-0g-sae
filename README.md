@@ -44,3 +44,11 @@ Sae is now a real chat tool. `chat.py` carries Sae's system prompt (remember the
 - `python3 chat.py --interactive` opens a live chat; type `/why` to ask Sae to recall every decision and its reasoning, `/quit` to leave.
 
 Same call as Door I: model `0gm-2.0`, endpoint `https://router-api.0g.ai/v1/chat/completions`, header `X-0G-Source-Id: advent-of-0g`, key from the `ZG_API_KEY` environment variable only.
+
+
+## Door III: The Library (26 Dec)
+
+Sae saves the whole book. `save.py` sends ONE multi-turn call to `0gm-2.0` (same endpoint and `X-0G-Source-Id: advent-of-0g` header as Doors I-II) containing Sae's full chat log so far (`data/log.jsonl`, including the Door I wish letter) plus a long document: the two public-domain sample stories from the Advent of 0G starter kit, *A Christmas Carol* and *The Cricket on the Hearth*, fetched at run time from `0gfoundation/advent-of-0g-starter` so this repo stays small. Together they pass 65,536 tokens in a single call, so Sae keeps the original words instead of a summary.
+
+- Run: `ZG_API_KEY=... python3 save.py` (the key is read from the environment / GitHub Actions secret and is never committed).
+- The save record (date, model, message count, token usage, and Sae's confirmation reply quoting the Door I wish) is appended to `data/saves.jsonl` by `.github/workflows/door-3.yml`.
