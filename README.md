@@ -52,3 +52,18 @@ Sae saves the whole book. `save.py` sends ONE multi-turn call to `0gm-2.0` (same
 
 - Run: `ZG_API_KEY=... python3 save.py` (the key is read from the environment / GitHub Actions secret and is never committed).
 - The save record (date, model, message count, token usage, and Sae's confirmation reply quoting the Door I wish) is appended to `data/saves.jsonl` by `.github/workflows/door-3.yml`.
+
+## Door IV - The Whispering Gallery (27 Dec)
+
+Fresh sessions with no history. `ask.py` sends each question as one
+lone user message (no system prompt, no prior turns) to 0GM-2.0 with
+the campaign header, one at a time:
+
+1. What was my Christmas wish?
+2. What name did I give my agent, and what decision did we record
+   about how to store our chat log?
+3. Which two stories did I save in the Library, and on what date
+   did I write my Christmas wish?
+
+Whatever comes back has to come from what Door III saved. Answers land
+in `data/asks.jsonl`; the wish answer becomes the Memory Card.
