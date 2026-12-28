@@ -67,3 +67,24 @@ the campaign header, one at a time:
 
 Whatever comes back has to come from what Door III saved. Answers land
 in `data/asks.jsonl`; the wish answer becomes the Memory Card.
+
+## Door V - The Workbench (28 Dec)
+
+Connect a coding agent to the memory Sae built. With Claude Code:
+
+```bash
+uv tool install 0gm-memory
+export ZGM_MEMORY_KEY=<your API key>
+claude mcp add 0gm-memory -e ZGM_MEMORY_KEY=$ZGM_MEMORY_KEY -- 0gm-memory mcp
+0gm-memory save --claude   # save past sessions (70k tokens min)
+```
+
+Then ask the agent about an old decision ("why did we choose to keep
+Sae's chat log in data/log.jsonl instead of a database?"). The
+0gm-memory plugin sends no campaign header, so `workbench.py` is the
+attributed starter-kit ask for today: one fresh-session `0gm-2.0`
+call with header `X-0G-Source-Id: advent-of-0g`, key only from the
+`ZG_API_KEY` environment variable / GitHub secret, answer appended
+to `data/workbench.jsonl` by `.github/workflows/door-5.yml`.
+Status: prepared 28 Dec, not run yet - it runs after the Door III
+save and Door IV ask, once a fresh API key is in the secret.
