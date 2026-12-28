@@ -1,0 +1,27 @@
+name: door-5
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  workbench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Door V attributed ask (0gm-memory sends no campaign header).
+      # Run ONLY after Door III save and Door IV ask have succeeded,
+      # with a fresh ZG_API_KEY secret from the claimed pc.0g.ai account.
+      - name: Ask the workbench (Door V)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: python workbench.py
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/workbench.jsonl
+          git commit -m "Door V: workbench ask result" || echo "nothing to commit"
+          git push
