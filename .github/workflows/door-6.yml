@@ -1,0 +1,23 @@
+name: Door VI tool call
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Door VI tool call
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: python tool.py
+      - name: Commit tool log
+        run: |
+          git config user.name "Sae"
+          git config user.email "actions@github.com"
+          git add data/tool-calls.jsonl data/gift-list.jsonl
+          git commit -m "Door VI: Sae tool call log" || echo "nothing to commit"
+          git push
