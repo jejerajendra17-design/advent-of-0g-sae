@@ -88,3 +88,8 @@ call with header `X-0G-Source-Id: advent-of-0g`, key only from the
 to `data/workbench.jsonl` by `.github/workflows/door-5.yml`.
 Status: prepared 28 Dec, not run yet - it runs after the Door III
 save and Door IV ask, once a fresh API key is in the secret.
+
+
+## Door VI - The Reindeer Stables (29 Dec, +800)
+
+Sae gets one tool of its own: `add_to_gift_list(person, gift, reason)` via function calling on 0gm-2.0 with the campaign header. The gift idea comes from what Sae remembers (the Door I Christmas wish), the tool executes locally and appends `data/gift-list.jsonl`, then Sae confirms in a follow-up call. Full record in `data/tool-calls.jsonl`. Run via the "Door VI tool call" workflow (key only from the ZG_API_KEY secret). Status: prepared, not yet run.
