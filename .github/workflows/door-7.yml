@@ -1,0 +1,27 @@
+name: Door VII - The Sleigh Launch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ask the Door IV question again (0gm-2.0, fresh session)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: python launch.py
+      - name: Commit the launch record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/door7.jsonl
+          git commit -m "Door VII: launch record (Sae answers again)" || echo "nothing to commit"
+          git push
