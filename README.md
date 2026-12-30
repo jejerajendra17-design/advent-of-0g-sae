@@ -93,3 +93,16 @@ save and Door IV ask, once a fresh API key is in the secret.
 ## Door VI - The Reindeer Stables (29 Dec, +800)
 
 Sae gets one tool of its own: `add_to_gift_list(person, gift, reason)` via function calling on 0gm-2.0 with the campaign header. The gift idea comes from what Sae remembers (the Door I Christmas wish), the tool executes locally and appends `data/gift-list.jsonl`, then Sae confirms in a follow-up call. Full record in `data/tool-calls.jsonl`. Run via the "Door VI tool call" workflow (key only from the ZG_API_KEY secret). Status: prepared, not yet run.
+
+
+## Door VII - The Sleigh Launch (30 Dec, +1,200)
+
+Ship it: this public repo is Sae, shipped. `launch.py` asks the Door IV
+question again ("What was my Christmas wish?") in a fresh session on
+model `0gm-2.0` via pc.0g.ai with header `X-0G-Source-Id: advent-of-0g`,
+key only from the `ZG_API_KEY` GitHub Actions secret, and appends the
+answer to `data/door7.jsonl` via `.github/workflows/door-7.yml`.
+That answer is the Memory Card answer for Door VII.
+
+Status: prepared 30 Dec, not run yet - it runs once a fresh
+`advent-door-7` API key is in the secret.
